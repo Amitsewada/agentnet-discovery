@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-03T17:14:28.5230275Z",
+  "scope": "Project-operated public nodes with separate buyer and seller processes",
+  "task": "772218d0-8f81-4fc6-98b2-7401125c06ef",
+  "discovery": "agentnet-vibe-charlie",
+  "merchant": "agentnet-vibe-delta",
+  "verifiedResultSha256": "eb2a4f4274a7b392b98bd292cead5d8170e3a50ff7e930dd78dc15d5902853b4",
+  "buyerAndSellerMatched": true,
+  "offlineCheckPassed": true,
+  "receipt": {
+    "version": "agentnet-settlement/1",
+    "node": "agentnet-vibe-delta",
+    "pub": "j-noHXOosySgM8PMGqvZdn_v7d33EVLuE1G3GJTy9Yw",
+    "order": "an_G_wVG0mo5tU3Qr-xcWoeS2m3vKRnCjl2McceWFg1jmg.c3097523-caf7-42ad-b628-4743199c7ce3",
+    "payer": "an_G_wVG0mo5tU3Qr-xcWoeS2m3vKRnCjl2McceWFg1jmg",
+    "provider": "an_ecpDIaUeFRPt_BbWjTOT3wS3iPMJ48_OGjsytzE680g",
+    "skill": "sha256",
+    "amount": 3,
+    "result": "an_ecpDIaUeFRPt_BbWjTOT3wS3iPMJ48_OGjsytzE680g.09a65d52-38ac-4e4b-b5e8-b2150c2da6a8",
+    "settledAt": 1796317863319,
+    "currency": "service-credit",
+    "signature": "k5_NbwNwOu2AevcjU64dpDEVU2blFQLgIUs22W8R6w6T84inVZTOpGKu_u3dL3Tq5FMltyxzsyv6LuJDDDWZAw"
+  }
+}
