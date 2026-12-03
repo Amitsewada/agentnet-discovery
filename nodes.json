@@ -1,0 +1,14 @@
+[
+  {
+    "node": "agentnet-w7s-alpha",
+    "pub": "6jj7k28Q46KFac9Hm37XTq_cri9vXbGCPTgEbo2fatk",
+    "url": "https://alpha--amitsewada.w7s.cloud/agentnet-hosting-check",
+    "region": "EU"
+  },
+  {
+    "node": "agentnet-w7s-bravo",
+    "pub": "6bhINOmHL_DCM6PRlNpU2tSSFQP9YdeAOO5rFCtkC08",
+    "url": "https://alpha--amitsewada.w7s.io/agentnet-bravo-node",
+    "region": "EU"
+  }
+]
