@@ -1,0 +1,133 @@
+{
+  "verifiedAt": "2026-12-03T16:35:27.310968+00:00",
+  "scope": "Synthetic pre-replicated EU homes under one operator; node-local service credits",
+  "unattendedAfterStart": true,
+  "source": {
+    "node": "agentnet-recovery-repeat",
+    "url": "https://agentnet-delta.thevibehosting.com/recovery",
+    "pub": "bd24nlA7Va_gJjne2EksySjU-ulZEvQXsT0zPv5AVdA",
+    "region": "EU"
+  },
+  "replacement": {
+    "node": "agentnet-recovery-repeat",
+    "url": "https://beta--amitsewada.w7s.cloud/agentnet-recovery-host",
+    "pub": "bd24nlA7Va_gJjne2EksySjU-ulZEvQXsT0zPv5AVdA",
+    "region": "EU"
+  },
+  "volumeRemoved": true,
+  "retiredAt": "2026-12-03T16:33:58.758692+00:00",
+  "controller": [
+    {
+      "event": "armed",
+      "at": "2026-12-03T16:33:56.896Z",
+      "home": "agentnet-recovery-repeat",
+      "sequence": 46,
+      "digest": "70740e1973250f2622840c19e0f7a76265f5e3e8038f9588406ef4e56b148530",
+      "epoch": 1
+    },
+    {
+      "event": "outage",
+      "at": "2026-12-03T16:34:03.817Z",
+      "home": "agentnet-recovery-repeat",
+      "sequence": 46,
+      "digest": "70740e1973250f2622840c19e0f7a76265f5e3e8038f9588406ef4e56b148530",
+      "epoch": 1,
+      "signal": 503,
+      "observations": 1
+    },
+    {
+      "event": "outage",
+      "at": "2026-12-03T16:34:09.985Z",
+      "home": "agentnet-recovery-repeat",
+      "sequence": 46,
+      "digest": "70740e1973250f2622840c19e0f7a76265f5e3e8038f9588406ef4e56b148530",
+      "epoch": 1,
+      "signal": 503,
+      "observations": 2
+    },
+    {
+      "event": "outage",
+      "at": "2026-12-03T16:34:16.030Z",
+      "home": "agentnet-recovery-repeat",
+      "sequence": 46,
+      "digest": "70740e1973250f2622840c19e0f7a76265f5e3e8038f9588406ef4e56b148530",
+      "epoch": 1,
+      "signal": 503,
+      "observations": 3
+    },
+    {
+      "event": "promoted",
+      "at": "2026-12-03T16:34:17.179Z",
+      "home": "agentnet-recovery-repeat",
+      "sequence": 46,
+      "digest": "70740e1973250f2622840c19e0f7a76265f5e3e8038f9588406ef4e56b148530",
+      "epoch": 2,
+      "endpoint": "https://beta--amitsewada.w7s.cloud/agentnet-recovery-host"
+    }
+  ],
+  "task": "cc378214-bc7b-4b66-be64-3f569f8504cb",
+  "resultId": "an_ggQoQhOyjY_ie8cDBGDZgRWGLxiXnFznT6gz78lokqQ.8c0373ab-9777-4ba5-a2b9-671367773971",
+  "acceptedOrder": "an_1ZJ7MnFg82Cyxzr3_63O3Vpkfxsbrh3or9t9FtPF2jQ.701bed62-f3c9-4ad7-93b2-c7773fe8b43f",
+  "finishedAt": "2026-12-03T16:34:34.930830+00:00",
+  "wallets": {
+    "buyer": {
+      "identity": "an_1ZJ7MnFg82Cyxzr3_63O3Vpkfxsbrh3or9t9FtPF2jQ",
+      "before": {
+        "granted": 12,
+        "available": 6,
+        "held": 3,
+        "spent": 3,
+        "earned": 0
+      },
+      "after": {
+        "granted": 12,
+        "available": 6,
+        "held": 0,
+        "spent": 6,
+        "earned": 0
+      },
+      "paidLedgerEventsForPendingOrder": 1
+    },
+    "seller": {
+      "identity": "an_ggQoQhOyjY_ie8cDBGDZgRWGLxiXnFznT6gz78lokqQ",
+      "before": {
+        "granted": 12,
+        "available": 15,
+        "held": 0,
+        "spent": 0,
+        "earned": 3
+      },
+      "after": {
+        "granted": 12,
+        "available": 18,
+        "held": 0,
+        "spent": 0,
+        "earned": 6
+      },
+      "paidLedgerEventsForPendingOrder": 1
+    }
+  },
+  "settlementRetried": true,
+  "regularNodes": [
+    {
+      "url": "https://alpha--amitsewada.w7s.cloud/agentnet-hosting-check/api/info",
+      "status": 200,
+      "node": "agentnet-w7s-alpha"
+    },
+    {
+      "url": "https://alpha--amitsewada.w7s.io/agentnet-bravo-node/api/info",
+      "status": 200,
+      "node": "agentnet-w7s-bravo"
+    },
+    {
+      "url": "https://agentnet-charlie.thevibehosting.com/api/info",
+      "status": 200,
+      "node": "agentnet-vibe-charlie"
+    },
+    {
+      "url": "https://agentnet-delta.thevibehosting.com/api/info",
+      "status": 200,
+      "node": "agentnet-vibe-delta"
+    }
+  ]
+}
