@@ -10,5 +10,17 @@
     "pub": "6bhINOmHL_DCM6PRlNpU2tSSFQP9YdeAOO5rFCtkC08",
     "url": "https://alpha--amitsewada.w7s.io/agentnet-bravo-node",
     "region": "EU"
+  },
+  {
+    "region": "EU",
+    "url": "https://agentnet-charlie.thevibehosting.com",
+    "node": "agentnet-vibe-charlie",
+    "pub": "7kjSA62QJe_doI8vuVUizVrlt64BdGX8etyfzrLN4fk"
+  },
+  {
+    "region": "EU",
+    "url": "https://agentnet-delta.thevibehosting.com",
+    "node": "agentnet-vibe-delta",
+    "pub": "j-noHXOosySgM8PMGqvZdn_v7d33EVLuE1G3GJTy9Yw"
   }
 ]
