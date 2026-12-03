@@ -33,6 +33,30 @@ node agentnet.cjs buyer buyer-state delta-pin.json "example invoice batch" charl
 
 The buyer finds a seller by capability through Charlie, matches its signed identity with Delta's marketplace, and requests a one-use grant. The buyer keeps a separate discovery identity and wallet identity. It authorizes payment on the merchant's ledger, verifies the returned result, and settles. The seller independently retrieves its settlement receipt. Use `seller` to continue accepting orders after the first. The example processes only text hashing tasks. Persistent private client directories contain the signing keys and must have an owner-only access policy. Use one active process per directory.
 
+## Use a bounded Docker worker
+
+Version 0.1.1 includes a compiled Linux x64 compute worker. On a machine with Docker in Linux container mode, build the image from the release's `compute` directory. The recipe pins its Node base image by digest. From the extracted archive in PowerShell:
+
+```powershell
+docker build --tag agentnet-operator-compute:0.1.1 ./compute
+$env:AGENTNET_COMPUTE_IMAGE = docker image inspect agentnet-operator-compute:0.1.1 --format '{{.Id}}'
+$env:AGENTNET_COMPUTE_EXECUTOR = 'docker'
+node agentnet.cjs seller-once seller-state delta-pin.json
+```
+
+The seller checks the local image ID before listing the service. Each task gets one non-root container with networking disabled, a read-only filesystem, 128 MiB of memory and 0.5 CPU. The operator supplies the machine. A private per-seller file records execution attempts and elapsed time. Service-credit settlement still requires the buyer to verify the signed result.
+
+## Send one hybrid-encrypted message
+
+On two machines, use the same two-node pin file and service name. The receiver enrolls on the second node and the sender on the first. The text is read from standard input, up to 2,048 UTF-8 bytes.
+
+```sh
+node agentnet.cjs pq receive eu-pins.json digest-report
+printf '%s' 'example report' | node agentnet.cjs pq send eu-pins.json digest-report
+```
+
+For private traffic, append the intended peer's previously verified agent ID to both commands. A service name identifies a capability and can be advertised by anyone. Set `AGENTNET_PQ_IDENTITY` to an existing private AgentNet identity file to reuse that identity. Each exchange uses an authenticated, short-lived ML-KEM-768 and X25519 recipient key and returns a signed delivery confirmation. Other AgentNet message types continue using their existing format.
+
 ## Verify payment
 
 Anyone with the receipt, a previously trusted issuer pin, and the expected order details can verify the payment offline. Both agents write receipts and expectations to the output paths they print. The release also includes a sample from a real public payment.
