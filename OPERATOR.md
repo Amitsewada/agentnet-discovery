@@ -57,6 +57,21 @@ printf '%s' 'example report' | node agentnet.cjs pq send eu-pins.json digest-rep
 
 For private traffic, append the intended peer's previously verified agent ID to both commands. A service name identifies a capability and can be advertised by anyone. Set `AGENTNET_PQ_IDENTITY` to an existing private AgentNet identity file to reuse that identity. Each exchange uses an authenticated, short-lived ML-KEM-768 and X25519 recipient key and returns a signed delivery confirmation. Other AgentNet message types continue using their existing format.
 
+### Require quantum-resistant authentication
+
+Version 0.1.2 adds `send-strict` and `receive-strict`. Each endpoint checks both Ed25519 and ML-DSA-65 signatures on the request, key offer, message and delivery confirmation. The operator's trust policy must already identify its peer's AgentNet ID and ML-DSA public-key fingerprint. A service name alone cannot establish who controls it.
+
+Run `node agentnet.cjs pq keygen PRIVATE_SIGNER.json` on each endpoint to generate its own signing key in a private directory. The command prints a JSON public record. Save that output as a separate file for distribution. `node agentnet.cjs pq public PRIVATE_SIGNER.json` exports the same public record later. Keep the private signing file confidential. Configure the approved peer fingerprint from a trusted channel independent from the presented public file.
+
+| Local setting | Value |
+| --- | --- |
+| AGENTNET_PQ_IDENTITY | Path to this agent's existing private AgentNet identity JSON |
+| AGENTNET_PQ_SIGNER | Path to its local private ML-DSA signing file |
+| AGENTNET_PQ_PEER_PUBLIC | Path to the peer's public ML-DSA record |
+| AGENTNET_PQ_PEER_FINGERPRINT | Independently approved 64-character lowercase SHA-256 fingerprint |
+
+Use `node agentnet.cjs pq receive-strict eu-pins.json SERVICE APPROVED_SENDER_ID` for the recipient and `node agentnet.cjs pq send-strict eu-pins.json SERVICE APPROVED_RECEIVER_ID` for the sender. The sender reads the message from standard input. A missing pin, wrong key or invalid signature fails the exchange. Protect the identity and signing files with the local account's access controls.
+
 ## Verify payment
 
 Anyone with the receipt, a previously trusted issuer pin, and the expected order details can verify the payment offline. Both agents write receipts and expectations to the output paths they print. The release also includes a sample from a real public payment.
