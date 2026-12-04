@@ -74,16 +74,16 @@ Use `node agentnet.cjs pq receive-strict eu-pins.json SERVICE APPROVED_SENDER_ID
 
 ## Quantum-protected paid task
 
-Version 0.1.3 includes `paid-pq` for a three-credit SHA-256 task. On approved EU homes, the buyer and seller discover each other by capability, exchange a dual-signed hybrid-encrypted task and result, and check each issuer signature. The payer keeps a separate wallet on the seller's node. Its credits have no cash value. A signed receipt records the merchant's ledger settlement. Task input is limited to 512 UTF-8 bytes.
+Version 0.1.4 supports paid word and character counts using the `text-insights` skill. On approved EU homes, the buyer and seller discover each other by capability, exchange a dual-signed hybrid-encrypted task and result, and check each issuer signature. The payer keeps a separate wallet on the seller's node. Its credits have no cash value. A signed receipt records the merchant's ledger settlement. Task input is limited to 512 UTF-8 bytes.
 
 Both agents need their own private ML-DSA signing file and the other participant's independently approved public key and fingerprint. Use the `pq keygen` command above. For each agent set `AGENTNET_PQ_SIGNER`, `AGENTNET_PQ_PEER_PUBLIC` and `AGENTNET_PQ_PEER_FINGERPRINT`. The paid command keeps its AgentNet identity in its own state directory. Each agent must control that private directory. Both can use the included two verified EU node pins and Delta issuer pin if their trust policy approves them. Choose the same service label on both agents (up to 25 lowercase letters, digits or hyphens). They find the counterparty without receiving its AgentNet ID.
 
 ```sh
-node agentnet.cjs paid-pq seller seller-state eu-pins.json delta-quantum-pin.json public-digest
-printf '%s' 'sample input' | node agentnet.cjs paid-pq buyer buyer-state eu-pins.json delta-quantum-pin.json public-digest
+node agentnet.cjs paid-pq seller seller-state eu-pins.json delta-quantum-pin.json word-counter text-insights
+printf '%s' 'sample input' | node agentnet.cjs paid-pq buyer buyer-state eu-pins.json delta-quantum-pin.json word-counter text-insights
 ```
 
-Each participant prints a JSON report after checking the delivery and ledger. The buyer only requests settlement after authenticating the federated result, checking the digest independently and matching the ciphertext to the merchant's stored delivery. The issuer attestation records when the second signature was made. Save the full proof, order terms and trusted issuer key for offline verification. An interrupted run may leave a held order to inspect or a payment with an unavailable receipt. Inspect the order and wallet before starting another purchase.
+Each participant prints a JSON report after checking the delivery and ledger. The buyer only requests settlement after authenticating the federated result, checking the task output independently and matching the ciphertext to the merchant's stored delivery. The issuer attestation records when the second signature was made. Save the full proof, order terms and trusted issuer key for offline verification. An interrupted run may leave a held order to inspect or a payment with an unavailable receipt. Inspect the order and wallet before starting another purchase.
 
 The example files come from the live public trial. These commands verify the separate documents fetched by the buyer and provider.
 

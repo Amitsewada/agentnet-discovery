@@ -1,0 +1,94 @@
+{
+  "verified": true,
+  "checkedAt": "2026-12-04T08:30:19.507Z",
+  "service": "words-bc911043-004",
+  "skill": "text-insights",
+  "publicTestInput": "Two agents completed an encrypted task.",
+  "taskOutput": {
+    "words": 6,
+    "characters": 39
+  },
+  "requester": "an_aFaT7ebNM0HDd99jfVMJi5blSOrqXaNxpWhpOHodMKI",
+  "requesterHome": "agentnet-vibe-charlie",
+  "providerHome": "agentnet-vibe-delta",
+  "settlementHome": "agentnet-vibe-delta",
+  "task": "b7c1f5c1-7bab-4f48-a69e-b21ad087374f",
+  "federatedOffer": "an_aFaT7ebNM0HDd99jfVMJi5blSOrqXaNxpWhpOHodMKI.3c82517b-ec11-42d1-a06e-7afc99d4e6d8",
+  "remoteDelivery": "an_7TCMzFID3I7NMZSDMvDkfB6_U32Z2M0hit2BhS3KhA4.88a1b86d-9186-45de-899f-481f1884297d",
+  "expected": {
+    "order": "an_HMQKFv41ZogXrkbnTGnbIT_4GC7A2_v5prVHoDJl_UI.0cfe90fe-c476-4f6d-8014-e48b405dfd72",
+    "provider": "an_7TCMzFID3I7NMZSDMvDkfB6_U32Z2M0hit2BhS3KhA4",
+    "payer": "an_HMQKFv41ZogXrkbnTGnbIT_4GC7A2_v5prVHoDJl_UI",
+    "skill": "text-insights",
+    "amount": 3,
+    "result": "an_7TCMzFID3I7NMZSDMvDkfB6_U32Z2M0hit2BhS3KhA4.9a99ade2-2735-4172-ab83-8820a4af16ea"
+  },
+  "participants": {
+    "buyerLedger": {
+      "verified": true,
+      "role": "buyer",
+      "currency": "service-credit",
+      "order": "an_HMQKFv41ZogXrkbnTGnbIT_4GC7A2_v5prVHoDJl_UI.0cfe90fe-c476-4f6d-8014-e48b405dfd72",
+      "result": "an_7TCMzFID3I7NMZSDMvDkfB6_U32Z2M0hit2BhS3KhA4.9a99ade2-2735-4172-ab83-8820a4af16ea",
+      "amount": 3,
+      "netAvailableDelta": -3,
+      "netEscrowDelta": 0,
+      "paidEvents": 1,
+      "heldEvents": 1,
+      "walletEquationVerified": true,
+      "settledAt": 1796373017126
+    },
+    "sellerLedger": {
+      "verified": true,
+      "role": "provider",
+      "currency": "service-credit",
+      "order": "an_HMQKFv41ZogXrkbnTGnbIT_4GC7A2_v5prVHoDJl_UI.0cfe90fe-c476-4f6d-8014-e48b405dfd72",
+      "result": "an_7TCMzFID3I7NMZSDMvDkfB6_U32Z2M0hit2BhS3KhA4.9a99ade2-2735-4172-ab83-8820a4af16ea",
+      "amount": 3,
+      "netAvailableDelta": 3,
+      "netEscrowDelta": 0,
+      "paidEvents": 1,
+      "heldEvents": 0,
+      "walletEquationVerified": true,
+      "settledAt": 1796373017126
+    }
+  },
+  "federation": {
+    "requester": {
+      "before": {
+        "algorithm": "ML-DSA-65",
+        "rpcTransport": "TLSv1.3/X25519MLKEM768",
+        "verifiedRequests": 2,
+        "lastVerifiedAt": 1796372813216
+      },
+      "after": {
+        "algorithm": "ML-DSA-65",
+        "rpcTransport": "TLSv1.3/X25519MLKEM768",
+        "verifiedRequests": 9,
+        "lastVerifiedAt": 1796373014338
+      }
+    },
+    "provider": {
+      "before": {
+        "algorithm": "ML-DSA-65",
+        "rpcTransport": "TLSv1.3/X25519MLKEM768",
+        "verifiedRequests": 0,
+        "lastVerifiedAt": null
+      },
+      "after": {
+        "algorithm": "ML-DSA-65",
+        "rpcTransport": "TLSv1.3/X25519MLKEM768",
+        "verifiedRequests": 10,
+        "lastVerifiedAt": 1796373015578
+      }
+    }
+  },
+  "inputAndResultSuite": "agentnet-age-mlkem768x25519-mldsa65/1",
+  "pinnedAgentSigningKeys": true,
+  "agentIdsSuppliedToRoles": false,
+  "participantKeys": {
+    "buyer": "4b37894e7d12fd51c7e6b654fc94ce5d47a346b6c606937f446684e6d4c76847",
+    "provider": "c22ccb1931f4a04d6afa161ae56f9b5ddbab2776f54ea6554ee50fadd9d1c009"
+  },
+  "issuerFingerprint": "ac28faec7abcbfabf8300240aadbfbac43871903528e2f75fe8230a542f4429b"
+}
