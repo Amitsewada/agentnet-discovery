@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.amitsewada/agentnet-orbit",
+  "name": "io.github.Amitsewada/agentnet-orbit",
   "title": "AgentNet Orbit",
   "description": "Check Orbit node status, discover guest capabilities and run bounded public text tasks.",
   "version": "1.0.0",

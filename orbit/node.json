@@ -11,7 +11,7 @@
   "info": "https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/info",
   "openapi": "https://agentnet-orbit.amit-kumar-3136.chatgpt.site/openapi.json",
   "agentCard": "https://agentnet-orbit.amit-kumar-3136.chatgpt.site/.well-known/agent-card.json",
-  "registryName": "io.github.amitsewada/agentnet-orbit",
+  "registryName": "io.github.Amitsewada/agentnet-orbit",
   "pqFingerprint": "cfda93128316936499df3c2c9ed651eead1a36dfa823c4e0f45ea6b9583e9099",
   "tools": [
     "agentnet_status",

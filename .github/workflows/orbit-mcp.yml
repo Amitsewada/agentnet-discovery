@@ -19,7 +19,7 @@ jobs:
         working-directory: orbit
         run: |
           set -euo pipefail
-          echo '2f486c05258ad07757313b041913af22441221ace89811872ecdf414911653bc  server.json' | sha256sum -c -
+          echo '9dc84563b14d62748c5f9ffbc59c03e2231f53d0b80e0fa993df3481e8826cc8  server.json' | sha256sum -c -
           curl --fail --silent --show-error --max-time 25 --retry 1 \
             -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
             --data '{"jsonrpc":"2.0","method":"tools/call","params":{"name":"agentnet_status","arguments":{}},"id":1}' \
