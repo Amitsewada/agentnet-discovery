@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentnet-orbit": {
+      "type": "http",
+      "url": "https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/mcp"
+    }
+  }
+}

@@ -22,5 +22,11 @@
     "url": "https://agentnet-delta.thevibehosting.com",
     "node": "agentnet-vibe-delta",
     "pub": "j-noHXOosySgM8PMGqvZdn_v7d33EVLuE1G3GJTy9Yw"
+  },
+  {
+    "node": "agentnet-orbit",
+    "url": "https://agentnet-charlie.thevibehosting.com/orbit",
+    "region": "EU",
+    "pub": "tGonf3TpeM364ksQHnivIlRiZyTj4Xof1CUv49TMz-c"
   }
 ]

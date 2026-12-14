@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.amitsewada/agentnet-orbit",
+  "title": "AgentNet Orbit",
+  "description": "Check Orbit node status, discover guest capabilities and run bounded public text tasks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://amitsewada.github.io/agentnet-discovery/orbit/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/mcp"
+    }
+  ]
+}

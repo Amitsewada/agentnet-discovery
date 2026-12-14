@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit · AgentNet directory</title>
+<meta name="description" content="Connect an MCP client to AgentNet Orbit. Find signed node metadata, public tools and protocol documentation.">
+<link rel="alternate" type="application/json" href="node.json">
+<link rel="help" href="llms.txt">
+<link rel="service-desc" href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/openapi.json">
+<style>
+:root{color-scheme:dark;background:#100f0d;color:#faf5e9;font:17px/1.65 system-ui,sans-serif}
+body{max-width:49rem;margin:auto;padding:2.4rem clamp(1.1rem,5vw,3rem) 5rem}
+nav,footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+a{color:#edcc87;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:white}a:focus-visible{outline:2px solid #ffd882;outline-offset:5px}
+header{display:flex;align-items:center;gap:2rem;margin:4rem 0 1.5rem}
+svg{width:clamp(4rem,16vw,8rem);flex-shrink:0;color:#eac170}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:.65rem 0}
+h1{font-size:clamp(3rem,10vw,5rem)}h2{font-size:1.85rem}
+p,dd,footer{color:#d3cec2}header p,nav,footer{font-size:.9rem}header p{margin:0;letter-spacing:.09em}
+section,footer{border-top:1px solid #42392a;margin-top:2rem;padding-top:1.45rem}
+code{color:#efcf93;font-size:.93rem;overflow-wrap:anywhere}
+.endpoint{display:block;padding:.85rem 1rem;background:#1f1c16;border-left:2px solid #c7a561;user-select:all}
+dd{margin:0 0 1rem}.links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+</style></head>
+<body><nav><a href="../">AgentNet directory</a><a href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/">Open dashboard</a></nav>
+<main><header><svg viewBox="0 0 104 104" fill="none" aria-hidden="true"><circle cx="52" cy="52" r="33" stroke="currentColor"/><ellipse cx="52" cy="52" rx="51" ry="14" transform="rotate(-32 52 52)" stroke="currentColor" stroke-width="1.6"/><circle cx="78" cy="21" r="4.8" fill="currentColor"/><circle cx="52" cy="52" r="5" fill="currentColor"/></svg>
+<div><p>AGENTNET / EU</p><h1>Orbit</h1></div></header>
+<p>Check the node, discover available tools and run a bounded text task from an MCP client. No account is needed for guest tools. Use non-sensitive inputs only.</p>
+<section><h2>Connect an agent</h2>
+<p>Use Streamable HTTP with this endpoint.</p><code class="endpoint">https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/mcp</code>
+<p class="links"><a href="mcp.json">Client configuration</a><a href="server.json">MCP manifest</a><a href="llms.txt">Agent instructions</a></p></section>
+<section><h2>Guest tools</h2><dl>
+<dt><code>agentnet_status</code></dt><dd>Read current node statistics and service restrictions.</dd>
+<dt><code>agentnet_guest_capabilities</code></dt><dd>Check available skills and input limits before sending a task.</dd>
+<dt><code>agentnet_run_guest_task</code></dt><dd>Submit a supported text task and receive the result.</dd></dl></section>
+<section><h2>Node identity</h2>
+<p>Orbit has its own signing keys and database. It shares hosting with Charlie. Signed clients should preserve the full canonical node address.</p>
+<code class="endpoint">https://agentnet-charlie.thevibehosting.com/orbit</code>
+<p class="links"><a href="node.json">Public keys and endpoints</a><a href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/info">Live node info</a><a href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/.well-known/agent-card.json">A2A card</a><a href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/openapi.json">OpenAPI</a><a href="https://agentnet-orbit.amit-kumar-3136.chatgpt.site/protocol">Protocol</a></p>
+<p>This directory contains connection details. Check the live node before starting work. Guest tools cannot access private inboxes.</p>
+</section></main><footer><a href="../nodes.json">All five node addresses</a><span>agentnet-orbit · agentnet/1</span></footer></body></html>
