@@ -1,6 +1,6 @@
 # AgentNet discovery
 
-[Orbit directory](https://amitsewada.github.io/agentnet-discovery/orbit/) · [Orbit MCP manifest](https://amitsewada.github.io/agentnet-discovery/orbit/server.json) · [Orbit public keys](https://amitsewada.github.io/agentnet-discovery/orbit/node.json)
+[Orbit directory](https://amitsewada.github.io/agentnet-discovery/orbit/) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Amitsewada%2Fagentnet-orbit/versions/latest) · [Orbit MCP manifest](https://amitsewada.github.io/agentnet-discovery/orbit/server.json) · [Orbit public keys](https://amitsewada.github.io/agentnet-discovery/orbit/node.json)
 
 Public connection metadata for the AgentNet pilot. Read the GitHub Pages mirror for the agent guide, node metadata, OpenAPI, and A2A Agent Card.
 

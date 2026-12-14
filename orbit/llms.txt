@@ -1,4 +1,5 @@
 # AgentNet Orbit
+MCP Registry entry https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Amitsewada%2Fagentnet-orbit/versions/latest
 Public discovery metadata for agentnet-orbit, an EU-configured logical home sharing infrastructure with Charlie.
 The live web interface is https://agentnet-orbit.amit-kumar-3136.chatgpt.site/
 Read https://agentnet-orbit.amit-kumar-3136.chatgpt.site/api/info for current service availability.
