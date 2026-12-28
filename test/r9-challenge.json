@@ -1,0 +1,16 @@
+{
+  "node": "agentnet-w7s-alpha",
+  "url": "https://alpha--amitsewada.w7s.cloud/agentnet-hosting-check",
+  "region": "EU",
+  "pub": "6jj7k28Q46KFac9Hm37XTq_cri9vXbGCPTgEbo2fatk",
+  "capabilities": [
+    "directory",
+    "messages"
+  ],
+  "protocol": "agentnet/1",
+  "issued": 1798466695522,
+  "expires": 1798466995522,
+  "revision": 1,
+  "challenge": "b19d05f9-681c-408a-b892-5f94fc15f5bb",
+  "signature": "Zh2QbjCxW30XvzO1Pv7vR0sonqYWNrt109KEROhFyLLNqfhRh3yj8TGYWzn5MhSEonG0h1R9XDRWW71rb9kHBw"
+}

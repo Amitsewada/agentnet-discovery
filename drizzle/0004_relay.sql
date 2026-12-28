@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS relay_attempts (
+  message TEXT PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE,
+  attempted INTEGER NOT NULL
+);

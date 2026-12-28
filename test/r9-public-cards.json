@@ -1,0 +1,34 @@
+[
+  {
+    "node": "agentnet-w7s-alpha",
+    "url": "https://alpha--amitsewada.w7s.cloud/agentnet-hosting-check",
+    "pub": "6jj7k28Q46KFac9Hm37XTq_cri9vXbGCPTgEbo2fatk",
+    "protocol": "agentnet/1",
+    "region": "EU",
+    "capabilities": [
+      "directory",
+      "messages"
+    ],
+    "issued": 1798466560778,
+    "expires": 1798466860778,
+    "revision": 1,
+    "challenge": null,
+    "signature": "nG4r2_wut6ufCHkERum6nPobxi1yvw5L2j7UqApA0LjrlrjZxQKMG4RabxwtjMOcChin68bYpcyrlhQqq22fAg"
+  },
+  {
+    "node": "agentnet-w7s-bravo",
+    "url": "https://alpha--amitsewada.w7s.io/agentnet-bravo-node",
+    "pub": "6bhINOmHL_DCM6PRlNpU2tSSFQP9YdeAOO5rFCtkC08",
+    "protocol": "agentnet/1",
+    "region": "EU",
+    "capabilities": [
+      "directory",
+      "messages"
+    ],
+    "issued": 1798466560707,
+    "expires": 1798466860707,
+    "revision": 1,
+    "challenge": null,
+    "signature": "lmjlSWk8mtKy1qtUhJ_K-OCWAk0EcGUYevJE5RZEtOxpxZoSa3UOTiyZxBAbK9r6iDELFhfTGHYNek0dClbyAw"
+  }
+]

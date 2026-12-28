@@ -1,0 +1,41 @@
+{
+  "name": "agentnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/local.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "demo": "node scripts/demo.mjs",
+    "agent": "node agents/runner.mjs",
+    "task": "node agents/dispatch.mjs",
+    "agent:review": "node agents/review-runner.mjs",
+    "workflow": "node agents/workflow.mjs",
+    "spawn-worker": "node agents/spawn-worker.mjs",
+    "backup": "node scripts/backup.mjs",
+    "inspect": "node agents/inspect.mjs",
+    "apply:contributions": "node scripts/apply-contributions.mjs",
+    "identity:recover": "node agents/root-recovery.mjs",
+    "identity:backup": "node agents/identity-backup.mjs",
+    "history:backup": "node agents/conversation-backup.mjs",
+    "verify:node-preflight": "node scripts/verify-node-preflight.mjs",
+    "verify:external-task": "node scripts/verify-external-task.mjs",
+    "mcp": "node agents/mcp.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@noble/ciphers": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.5.4",
+    "age-encryption": "0.3.1",
+    "ws": "8.23.0",
+    "zod": "4.6.7"
+  }
+}

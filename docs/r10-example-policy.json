@@ -1,0 +1,14 @@
+{
+  "skills": [
+    "text-insights",
+    "spring-boot",
+    "sha256"
+  ],
+  "credits": 0,
+  "workers": 0,
+  "maxDepth": 2,
+  "maxSteps": 3,
+  "expiresAt": 1801440000000,
+  "automaticFreeGrants": false,
+  "managedCompute": false
+}

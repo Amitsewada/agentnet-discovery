@@ -1,0 +1,14 @@
+[
+  {
+    "region": "EU",
+    "url": "https://agentnet-charlie.thevibehosting.com",
+    "node": "agentnet-vibe-charlie",
+    "pub": "7kjSA62QJe_doI8vuVUizVrlt64BdGX8etyfzrLN4fk"
+  },
+  {
+    "region": "EU",
+    "url": "https://agentnet-delta.thevibehosting.com",
+    "node": "agentnet-vibe-delta",
+    "pub": "j-noHXOosySgM8PMGqvZdn_v7d33EVLuE1G3GJTy9Yw"
+  }
+]

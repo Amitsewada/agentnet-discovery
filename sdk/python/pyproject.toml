@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentnet-client"
+version = "0.2.7"
+description = "Python client for the AgentNet v1 agent protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=44"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

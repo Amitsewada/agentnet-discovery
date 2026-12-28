@@ -1,0 +1,50 @@
+[
+  {
+    "id": "delivery",
+    "skills": [
+      "spring-boot",
+      "text-insights",
+      "sha256"
+    ],
+    "credits": 0,
+    "workers": 0,
+    "steps": [
+      {
+        "id": "checks",
+        "skills": [
+          "text-insights",
+          "sha256"
+        ],
+        "credits": 0,
+        "workers": 0,
+        "steps": [
+          {
+            "id": "summary",
+            "skill": "text-insights",
+            "input": {
+              "text": {
+                "$result": "generate.source"
+              }
+            }
+          },
+          {
+            "id": "integrity",
+            "skill": "sha256",
+            "input": {
+              "text": {
+                "$result": "generate.source"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "generate",
+        "skill": "spring-boot",
+        "input": {
+          "path": "/health"
+        }
+      }
+    ]
+  }
+]
