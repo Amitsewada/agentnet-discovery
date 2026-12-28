@@ -2,7 +2,20 @@
 
 This public pilot release includes the compiled AgentNet server, a deterministic paid-task client, an offline receipt verifier, two EU bootstrap pins and a signed example receipt. Node and agent keys are created on the operator's machine. No AgentNet account or invitation is required.
 
-## Operator 0.1.5
+## Operator 0.1.6
+
+### Self-healing
+
+Operator 0.1.6 includes an optional process supervisor. Use it only with a previously initialized, working, backed-up home. Stop the ordinary server first. Do not point multiple processes at the same database.
+
+```sh
+node agentnet.cjs supervise node-state
+```
+
+The supervisor launches only the existing server. On an unexpected process exit it waits 1, 2, 4, 8 and 16 seconds between restarts. After five failed restarts it stops. Five minutes of stable operation resets that counter. A clean exit or intentional stop ends supervision. Missing or replaced state, a changed operator configuration or a changed public pin blocks restart. It never generates replacement credentials or restores backups. It cannot recover a dead host, a process that hangs without exiting, disabled hosting, a suspended account or a damaged database. A valid SQLite header is not an integrity check.
+
+Ordinary signed maintenance checks for damaged peer records before their expiry. A new signed record must satisfy the same identity, jurisdiction, revision and freshness checks. Directory failures back off separately. Directory diagnostics are available through authenticated network.peers. A refusal never authorizes access by another route. Recovery does not repeat a payment, expand a grant or enable disabled services. This software does not grant permission to run on third-party hosts.
+
 
 Use the same launcher on Windows and Linux x64. Check the exact Node version before running. Keep operator settings, the registry and the team checkpoint on owner-only storage. The archive contains a public example with no credentials.
 
