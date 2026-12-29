@@ -71,19 +71,41 @@ function checkState(state, home) {
 }
 
 export async function watchRecovery(pins, keys, { connect = peerTransport(), wait = sleep,
-  now = Date.now, report = () => {}, retiredDrill } = {}) {
+  now = Date.now, report = () => {}, retiredDrill, plannedOnly=false } = {}) {
   validatePins(pins);
   const { primary, standby } = pins;
   requireValue(typeof keys?.replicaKey === 'string' && typeof keys?.promotionKey === 'string' &&
     keys.replicaKey.length >= 32 && keys.promotionKey.length >= 32 && keys.replicaKey !== keys.promotionKey,
     'Two distinct recovery credentials are required');
   async function control(action, payload) {
-    const key = action === 'promote' ? keys.promotionKey : keys.replicaKey;
+    const key = ['promote','handover'].includes(action) ? keys.promotionKey : keys.replicaKey;
     const init = await signRecoveryRequest(key, standby.node, action, payload);
     init.headers['user-agent'] = 'AgentNet-Recovery/1';
     const res = await connect(standby.url + '/internal/recovery/' + action, { ...init, signal: AbortSignal.timeout(15_000) });
     requireValue(res.ok, 'Witness rejected the recovery request');
     return checkState(await res.json(), standby);
+  }
+  // Planned handover is separate from the outage protocol. No failed
+  // probes or missing ballots are ever counted as a vote.
+  if(plannedOnly){
+    requireValue(!retiredDrill,'Planned handover cannot use drill evidence');
+    const current=await control('status',{});
+    if(current.owner==='standby'){
+      requireValue(await probe(standby,connect)===null,'Active standby identity unavailable');
+      return {state:'active',sequence:current.sequence};
+    }
+    if(!current.handover)return {state:'waiting'};
+    requireValue(current.issuer===standby.pub&&current.handover.target===standby.url&&
+      current.handover.expires>now(),'Standby identity or mandate mismatch');
+    requireValue(await probe(primary,connect)===null,'Healthy primary not confirmed');
+    const {sequence,digest}=current;
+    let after;
+    try{after=await control('handover',{epoch:1,sequence,digest})}
+    catch{after=await control('status',{})}
+    requireValue(after.owner==='standby'&&after.epoch===2&&after.sequence===sequence&&after.digest===digest,
+      'Handover did not confirm the exact checkpoint');
+    requireValue(await probe(standby,connect)===null,'Promoted standby identity unavailable');
+    return {state:'promoted',sequence,report:current.handover.id};
   }
   if (!retiredDrill) requireValue(await probe(primary, connect) === null, 'Arming requires a healthy signed primary');
   let cursor = await control('status', {});
@@ -133,6 +155,23 @@ export async function watchRecovery(pins, keys, { connect = peerTransport(), wai
   throw new Error('Recovery watch expired without promoting');
 }
 
+export async function monitorPlannedHandover(pins,keys,{signal,report=()=>{},wait=sleep,check=watchRecovery}={}){
+  validatePins(pins);
+  let failures=0;
+  while(!signal?.aborted){
+    try{
+      const outcome=await check(pins,keys,{plannedOnly:true});
+      report(outcome);
+      if(outcome.state==='active'||outcome.state==='promoted')return outcome;
+      failures=0;
+    }catch{
+      failures=Math.min(4,failures+1);
+      report({state:'deferred',failures});
+    }
+    await wait(60000*2**failures,undefined,{signal});
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     requireValue([3,4].includes(process.argv.length), 'Usage: node deployment/recovery/promote.mjs <public-pins.json> [local-retired-drill.json]');
@@ -147,8 +186,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     let keys;
     try { keys = JSON.parse(Buffer.concat(chunks).toString('utf8').replace(/^\uFEFF/, '')); }
     catch { throw new Error('Invalid credential input'); }
+    if(process.argv[3]==='--planned-watch'){
+      await monitorPlannedHandover(pins,keys,{report:event=>console.log(JSON.stringify(event))});
+    }else{
     const retiredDrill = process.argv[3] ? await readPins(process.argv[3]) : undefined;
     await watchRecovery(pins, keys, { retiredDrill, report: event => console.log(JSON.stringify(event)) });
+    }
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

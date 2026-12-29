@@ -310,7 +310,11 @@ repairTool('thread','Read the report, discussion, solutions and voting window.',
 repairTool('comment','Discuss a report and suggest improvements.',{id:repairId,noteId:repairId,reason:repairReason});
 repairTool('propose','Propose a fix during the first two hours. Include a base revision with any diff.',{
   id:repairId,solutionId:repairId,plan:z.string().min(1).max(1000),
+  operation:z.enum(['recommend','renew-pinned-peers','check-node-storage','request-free-task','handover']).optional(),
+  target:z.string().url().max(300).optional(),
+  provider:z.string().optional(),skill:z.enum(['text-insights','sha256']).optional(),
   revision:z.string().regex(/^[a-f0-9]{40}$/).optional(),patch:z.string().max(6000).optional()});
+repairTool('claim','Request the selected free service once as proposer. Requires current provider consent.',{id:repairId});
 repairTool('vote','Vote once in the last hour for a solution UUID or reject. No deployment permission is granted.',{
   id:repairId,choice:z.union([repairId,z.literal('reject')]),reason:repairReason});
 

@@ -1,3 +1,4 @@
+import {handoverDecision} from './handover.mjs';
 import {checkCard} from '../../lib/protocol.mjs';
 import {renewalAction} from '../../lib/successor-profile.mjs';
 import {verifyPresenceGrant} from '../../lib/presence-keys.mjs';
@@ -27,6 +28,8 @@ function checkSnapshot(data) {
     Number.isSafeInteger(data.sequence) && data.sequence>0 &&
     (data.sequence===1 ? data.previous==='' : signedDigest(data.previous)),400,'Invalid checkpoint cursor');
   // Only older exact schemas can acquire empty additive tables during restoration.
+  // 0030 has no sequence. Normalize an omitted table before validating the exact older schema.
+  if(object(data.tables)&&!Object.hasOwn(data.tables,'agent_repairs')) data.tables.agent_repairs=[];
   const withoutTransfers=tableNames.filter(name=>name!=='wallet_transfers');
   if(exact(data.tables,withoutTransfers))data.tables.wallet_transfers=[];
   const added=['wallet_transfers','task_updates','market_negotiations','market_fraud_reports','market_reviews','task_teams'];
@@ -271,7 +274,7 @@ async function checkpoint(db, env, data, digest, body) {
   return state;
 }
 
-async function promote(db,env,data) {
+async function promote(db,env,data,planned=false) {
   check(exact(data,['epoch','sequence','digest']) && data.epoch===1 && Number.isSafeInteger(data.sequence) &&
     data.sequence>0 && signedDigest(data.digest),400,'Invalid promotion cursor');
   const previous=await db.prepare(stateSQL).first();
@@ -283,6 +286,8 @@ async function promote(db,env,data) {
   check(saved && typeof saved.snapshot==='string' && await recoveryDigest(saved.snapshot)===data.digest,409,'Checkpoint changed');
   const checkpoint=JSON.parse(saved.snapshot);
   checkSnapshot(checkpoint);
+  const vote=planned?handoverDecision(checkpoint,env,Date.now()):null;
+  if(planned)check(vote,403,'No matching active handover vote');
   // CAS, target emptiness, restore, and promotion are one transaction. A failed guard violates CHECK(fence=1)
   // and rolls back every operation. Restore uses only the build-time schema and never executes snapshot text.
   const targetEmpty = recoverySchema.map(t => 'NOT EXISTS(SELECT 1 FROM "'+t.name+'")').join(' AND ');
@@ -308,6 +313,8 @@ async function promote(db,env,data) {
       db.prepare('INSERT INTO sqlite_sequence(name,seq) SELECT ?,? WHERE NOT EXISTS(SELECT 1 FROM sqlite_sequence WHERE name=?)').bind(t.name,next,t.name));
   }
   for(const t of restoreTriggers) steps.push(db.prepare(t.sql));
+  if(vote)steps.push(db.prepare("INSERT INTO audit(action,details,created) VALUES ('recovery.handover',?,?)")
+    .bind(JSON.stringify({id:vote.id,solution:vote.solution,sequence:data.sequence}),Date.now()));
   steps.push(db.prepare("UPDATE agentnet_recovery_authority SET epoch=2,owner='standby',snapshot=NULL WHERE singleton=1"),
     db.prepare(stateSQL));
   try {
@@ -337,11 +344,11 @@ export function createRecoveryStandby(app, mirror) {
       let action,data,digest,body;
       if(internal) {
         action=url.pathname.slice(endpoint.length);
-        check(['status','checkpoint','promote'].includes(action) && request.method==='POST' && !url.search,404,'Route unavailable');
+        check(['status','checkpoint','promote','handover'].includes(action) && request.method==='POST' && !url.search,404,'Route unavailable');
         check(request.headers.get('content-type')==='application/json' && request.headers.has('x-agentnet-recovery-signature'),403,'Credential required');
         body=await bodyText(request);
         digest=await recoveryDigest(body);
-        const secret=action==='promote' ? env.RECOVERY_PROMOTION_KEY : env.RECOVERY_REPLICA_KEY;
+        const secret=['promote','handover'].includes(action) ? env.RECOVERY_PROMOTION_KEY : env.RECOVERY_REPLICA_KEY;
         check(await verifyRecoveryRequest(secret,env.NODE_ID,action,request,digest),403,'Credential rejected');
         try { data=JSON.parse(body); } catch { check(false,400,'Malformed recovery payload'); }
       }
@@ -362,6 +369,10 @@ export function createRecoveryStandby(app, mirror) {
         if(mirror) await mirror();
         return response(committed);
       }
+      if(action==='handover'){
+        check(env.ENABLE_PLANNED_HANDOVER==='1'&&!mirror,403,'Planned handover disabled');
+        return response(await promote(db,env,data,true));
+      }
       if(action==='promote') {
         if(mirror) await mirror();
         return response(await promote(db,env,data));
@@ -371,6 +382,15 @@ export function createRecoveryStandby(app, mirror) {
       if(action==='status') {
         check(exact(data,[]),400,'Unexpected status payload');
         const issuer=env.NODE_IDENTITY && JSON.parse(env.NODE_IDENTITY).pub;
+        if(env.ENABLE_PLANNED_HANDOVER==='1'&&!mirror&&state.owner==='primary'&&state.sequence>0){
+          const saved=await db.prepare('SELECT snapshot FROM agentnet_recovery_authority WHERE singleton=1 AND epoch=1 AND sequence=? AND digest=?')
+            .bind(state.sequence,state.digest).first();
+          if(saved?.snapshot && await recoveryDigest(saved.snapshot)===state.digest){
+            const image=JSON.parse(saved.snapshot);
+            checkSnapshot(image);
+            state.handover=handoverDecision(image,env,Date.now());
+          }
+        }
         if(mirror && state.owner==='primary') return response({...state,issuer,replica:await mirror()});
         return response({...state,issuer});
       }

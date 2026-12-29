@@ -82,7 +82,8 @@ export function applyRevocationConsent(env, pair) {
   const share = pair.discovery === 'agentnet-search/1' && bridge && settings.trustedNodes.length===2 &&
     env.ENABLE_MARKET === '1' && (candidate.mode ?? 'direct') === 'direct' &&
     [env.NODE_SHARE_DISCOVERY,env.NODE_SHARE_MARKET_DISCOVERY].every(flag=>flag===undefined || flag==='1');
-  return {...env, ...(share && pair.wallet && {WALLET_TRANSFER_PERMIT:JSON.stringify(pair.wallet)}),
+  return {...env, ...(pair.repairs==='agent-repair/1' && {ENABLE_AGENT_REPAIRS:'1'}),
+    ...(share && pair.wallet && {WALLET_TRANSFER_PERMIT:JSON.stringify(pair.wallet)}),
     ...(share && {NODE_SHARE_DISCOVERY:'1',NODE_SHARE_MARKET_DISCOVERY:'1'}),
     NODE_TRUSTED_NODES:JSON.stringify(settings.trustedNodes.map(pin =>
     pin===candidate || pin===bridge ? {...pin,directory:true,revocations:true} : pin))};

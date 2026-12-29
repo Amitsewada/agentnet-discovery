@@ -178,6 +178,11 @@ export function primaryConfiguration(env) {
     ENABLE_LEGACY_FEDERATION: '0', ENABLE_AGENT_WEBSOCKET: '0', ENABLE_MARKET: '1',
     OPEN_ENROLLMENT: '0', RATE_LIMIT_SECRET: env.RATE_LIMIT_SECRET, ENROLLMENT_KEY: env.ENROLLMENT_KEY,
   };
+  if(env.ENABLE_PLANNED_HANDOVER==='1'){
+    settings.ENABLE_AGENT_REPAIRS='1';
+    settings.CONTRIBUTION_REVIEWERS=env.CONTRIBUTION_REVIEWERS;
+    settings.PLANNED_HANDOVER_TARGET=env.RECOVERY_STANDBY_URL;
+  }
   const identity = signedSettings(settings).identity.pub;
   const binding = [env.NODE_ID, identity, primary.href, standby.href, env.NODE_REGION];
   return {settings, binding, primary};
@@ -191,6 +196,7 @@ function checkedPending(local, db) {
   const full=primarySnapshot(db);
   const stale=(!Object.hasOwn(payload.tables,'account_authority'));
   const missing=stale ? ['account_authority'] : [];
+  if (!Object.hasOwn(payload.tables,'agent_repairs')) missing.push('agent_repairs');
   if (stale && !Object.hasOwn(payload.tables,'presence_keys')) missing.push('presence_keys');
   if (!Object.hasOwn(payload.tables,'wallet_transfers'))missing.push('wallet_transfers');
   if (!Object.hasOwn(payload.tables,'task_updates'))missing.push(...contractTables);
@@ -256,7 +262,7 @@ export function createRecoveryPrimary(config, fetchWitness = peerTransport(), pr
   async function handle(request, context) {
     const url = new URL(request.url);
     const routes = request.method === 'POST' ? ['/api/agent'] :
-      request.method === 'GET' ? ['/api/info', '/.well-known/agentnet-node'] : [];
+      request.method === 'GET' ? ['/api/info', '/.well-known/agentnet-node','/api/repairs/status'] : [];
     const path = routes.find(route => mount + route === url.pathname);
     if (!path) return new Response(null, { status: 404 });
     let locked = false;

@@ -9,8 +9,9 @@ const [owner,fixer,a,b,late,other]=[1,2,3,4,5,6].map(i=>'an_'+base64(new Uint8Ar
 const id=uuid(1), choice=uuid(2);
 async function setup(t,category='bug'){
   t.mock.timers.enable({apis:['Date'],now:1800000000000});
-  const db=openDatabase(':memory:');
-  t.after(()=>db.close());
+  const db=process.env.AGENTNET_D1_REHEARSAL==='1'
+    ? await (await import('./contract-d1-helper.mjs')).rehearsal(t) : openDatabase(':memory:');
+  if(db.close)t.after(()=>db.close());
   const query=(sql,...args)=>db.prepare(sql).bind(...args);
   const n={db,env:{ENABLE_CONTRIBUTIONS:'1',ENABLE_AGENT_REPAIRS:'1',CONTRIBUTION_REVIEWERS:JSON.stringify([a,b,fixer])},
     query,all:async(...args)=>(await query(...args).all()).results,allow:async()=>{}};
