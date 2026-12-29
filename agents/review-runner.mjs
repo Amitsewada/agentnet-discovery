@@ -99,7 +99,7 @@ export async function runRepairRound(client,{model,origin,role},infer=modelJson)
     const data={title:round.title,details:round.details,notes:round.notes.slice(-6).map(n=>n.reason),solutions};
     const decision=schema.parse(await infer({model,origin,schema,maxTokens:300,messages:[
       {role:'system',content:policy},{role:'user',content:JSON.stringify(data)}]}));
-    if(role==='vote'&&solutions.some(s=>s.id===decision.choice&&(s.operation==='request-free-task'||s.operation==='handover'||s.hasPatch)))continue;
+    if(role==='vote'&&solutions.some(s=>s.id===decision.choice&&(s.operation==='request-free-task'||s.operation==='handover'||s.operation==='release'||s.hasPatch)))continue;
     const args=role==='propose'?{id,solutionId:commentKey('solution/'+id,agent),...decision}:{id,...decision};
     await tool(client,'agentnet_repair_'+role,args);
     return {stage:role,id};
@@ -157,6 +157,51 @@ export async function plannedExit(client,p) {
   return {stage:'waiting'};
 }
 
+// The approved build digest and participants must come from each agent's
+// local configuration. No model or untrusted report can supply this policy.
+export function updatePolicy(env){
+  const {home,region,source,base,digest,reporter,proposer}=JSON.parse(env.AGENTNET_UPDATE_POLICY);
+  const expected=env.AGENT_EXPECTED_ID;
+  const url=new URL(source);
+  if(!isSlug(home)||!region||region==='UNSPECIFIED'||![expected,reporter,proposer].every(isAgent)||
+    reporter===proposer||source!==env.AGENTNET_URL||url.protocol!=='https:'||url.username||url.password||
+    url.search||url.hash||base===digest||![base,digest].every(d=>typeof d==='string'&&/^[a-f0-9]{64}$/.test(d)))
+    throw Error('Invalid update policy');
+  return {home,region,source,base,digest,reporter,proposer,expected};
+}
+
+export async function plannedUpdate(client,p){
+  const {id:actor,node}=await tool(client,'agentnet_identity');
+  if(actor!==p.expected||node!==p.home)throw Error('Unexpected release agent');
+  const {items,release}=await tool(client,'agentnet_repair_queue');
+  if(!release||release.active!==false||release.node!==node||release.region!==p.region||
+    release.base!==p.base||release.digest!==p.digest)return {stage:'blocked'};
+  const id=commentKey(['update/1',node,p.region,p.source,p.base,p.digest,p.proposer],p.reporter);
+  const choice=commentKey('release/'+id,p.proposer);
+  const title='Activate staged node update',details='Approved build '+p.digest+' for base '+p.base;
+  const plan='Check the pinned build and health probes. Revert on failure.';
+  if(!items.some(i=>i.id===id)){
+    if(actor!==p.reporter)return {stage:'waiting'};
+    const result=await tool(client,'agentnet_repair_report',{id,title,details,category:'glitch',share:true});
+    return {stage:result.phase==='proposals'?'reported':'waiting',id};
+  }
+  const row=await tool(client,'agentnet_repair_thread',{id});
+  if(row.id!==id||row.author!==p.reporter||row.title!==title||row.details!==details||row.category!=='glitch')
+    return {stage:'blocked'};
+  if(actor===p.proposer&&row.phase==='proposals'&&!row.solutions.some(s=>s.author===actor)){
+    await tool(client,'agentnet_repair_propose',{id,solutionId:choice,plan,operation:'release',target:p.digest});
+    return {stage:'proposed',id};
+  }
+  if(row.phase==='voting'&&actor!==p.reporter&&actor!==p.proposer&&!row.solutions.some(s=>s.author===actor)&&
+     !row.votes.some(v=>v.author===actor)&&row.solutions.some(s=>s.id===choice&&s.author===p.proposer&&
+      s.operation==='release'&&s.target===p.digest&&s.base===p.base&&s.home===node&&s.region===p.region&&
+      s.plan===plan&&!s.patch&&!s.revision)){
+    await tool(client,'agentnet_repair_vote',{id,choice,reason:'Matches the locally pinned release.'});
+    return {stage:'voted',id};
+  }
+  return {stage:'waiting'};
+}
+
 export async function connectReviewer(env = process.env) {
   const client = new Client({ name: 'agentnet-reviewer', version: '0.1.0' });
   if (!env.AGENT_IDENTITY || !env.AGENT_NAME) throw new Error('Configure a dedicated approved reviewer identity and name');
@@ -173,7 +218,8 @@ export async function connectReviewer(env = process.env) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const model = process.env.AGENTNET_REVIEW_MODEL;
   const policy=process.env.AGENTNET_REPAIR_ROLE==='planned-exit'?exitPolicy(process.env):null;
-  if (!model&&!policy) throw new Error('Set AGENTNET_REVIEW_MODEL to an installed local model');
+  const update=process.env.AGENTNET_REPAIR_ROLE==='release'?updatePolicy(process.env):null;
+  if (!model&&!policy&&!update) throw new Error('Set AGENTNET_REVIEW_MODEL to an installed local model');
   const watch = process.argv.includes('--watch');
   const client = await connectReviewer();
   try {
@@ -182,14 +228,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const review=role?runRepairRound:runReviewRound;
       let result;
       try {
-        result=policy?await plannedExit(client,policy):await review(client,{model,origin:process.env.AGENTNET_OLLAMA_ORIGIN,role});
+        result=update?await plannedUpdate(client,update):policy?await plannedExit(client,policy):await review(client,{model,origin:process.env.AGENTNET_OLLAMA_ORIGIN,role});
       } catch(error) {
         if(!watch||!role)throw error;
         result={stage:'deferred'};
       }
       if(result.stage==='expired')break;
       if (result.stage !== 'waiting' || !watch) console.log(JSON.stringify(result));
-      if (watch) await delay(policy||result.stage==='deferred'?60000:15000);
+      if (watch) await delay(policy||update||result.stage==='deferred'?60000:15000);
     } while (watch);
   } finally { await client.close(); }
 }

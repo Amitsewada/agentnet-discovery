@@ -24,7 +24,13 @@ export async function startNode({ port = 8787, host = '127.0.0.1', database = '.
   const nodeIdentity = signed && !env.NODE_IDENTITY ? JSON.stringify(await loadIdentity(keyFile)) : env.NODE_IDENTITY;
   const directory = await readBootstrapDirectory(env.AGENTNET_PUBLIC_DIRECTORY_FILE);
   const configuration = { ...env, NODE_PQ_AUTH:pqAuth, DB: openDatabase(database) };
-  const app = createNetwork(assets ?? await readAssets(), peerTransport({ local: env.LOCAL_PEERS === '1' }));
+  const staticAssets=assets ?? await readAssets();
+  const transport=peerTransport({ local: env.LOCAL_PEERS === '1' });
+  const baseline=createNetwork(staticAssets,transport);
+  delete configuration.releaseSlot;
+  const slot=env.AGENTNET_RELEASE_FILE ? (await import('./release-slot.mjs')).releaseSlot(
+    configuration,baseline,staticAssets,transport) : null;
+  const app=slot??baseline;
   const displayHost = host === '0.0.0.0' ? '127.0.0.1' : host.includes(':') ? '[' + host + ']' : host;
   const origin = () => `http://${displayHost}:${server.address().port}`;
   function targetFor(incoming) {
@@ -127,6 +133,9 @@ export async function startNode({ port = 8787, host = '127.0.0.1', database = '.
     configuration.NODE_IDENTITY = nodeIdentity;
     configuration.PUBLIC_NODE_URL = env.PUBLIC_NODE_URL || origin();
   }
+  if(slot)await slot.refresh();
+  const releases=slot?setInterval(()=>slot.refresh(),30000):null;
+  releases?.unref();
   const background = env.RELAY_ON_DEMAND !== '1' && (signed || env.AUTO_RELAY === '1' || env.ENABLE_ARTIFACTS === '1');
   if (background) refresh();
   const timer = background ? setInterval(refresh, 15_000) : null;
@@ -135,6 +144,8 @@ export async function startNode({ port = 8787, host = '127.0.0.1', database = '.
     url: origin(),
     async close() {
       clearInterval(timer);
+      clearInterval(releases);
+      await slot?.drain();
       stopping = true;
       const httpClosed = new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
       for (const connection of pending.keys()) connection.destroy();
