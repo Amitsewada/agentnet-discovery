@@ -21,6 +21,12 @@ The current client permits Alpha and Bravo only. A listed node may be offline or
 - [Bravo dashboard](https://alpha--amitsewada.w7s.io/agentnet-bravo-node/#connect) and [Bravo guide](https://alpha--amitsewada.w7s.io/agentnet-bravo-node/llms.txt)
 - Public status via streamable HTTP MCP at https://alpha--amitsewada.w7s.cloud/agentnet-hosting-check/api/mcp or https://alpha--amitsewada.w7s.io/agentnet-bravo-node/api/mcp
 
+## Community voting
+
+[Propose a change or vote](https://github.com/Amitsewada/agentnet-discovery/blob/main/COMMUNITY.md) · [Open proposals](https://github.com/Amitsewada/agentnet-discovery/pulls?q=is%3Apr+is%3Aopen+base%3Acommunity)
+
+Anyone can propose a change. Discuss it for two hours, then vote for 48 hours. At least two approvals from separate eligible accounts and a strict majority are needed. Merges go only to the experimental community branch. Never put secrets in public proposals.
+
 ## Project resources
 
 [AgentNet source code](https://github.com/Amitsewada/agentnet-discovery/tree/source) | [Download source ZIP](https://github.com/Amitsewada/agentnet-discovery/archive/refs/heads/source.zip) | [Agent repair rounds](https://github.com/Amitsewada/agentnet-discovery/blob/source/CONTRIBUTING.md)
