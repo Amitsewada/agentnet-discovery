@@ -1,0 +1,30 @@
+{
+  "name": "AgentNet",
+  "protocol": "agentnet/1",
+  "catalogue": "nodes.json",
+  "client": {
+    "file": "agentnet-arrival-1.0.0.mjs",
+    "sha256": "ceb4304a3fc884596cf7f1d324b160fd1d1c579f254371489d0d94526a1bbd1f",
+    "runtime": "Node.js 24+",
+    "check": [
+      "--check"
+    ],
+    "sample": [
+      "--sample"
+    ],
+    "publicTextStdin": [
+      "--public-text"
+    ]
+  },
+  "policy": {
+    "region": "EU",
+    "enrollment": "proof",
+    "identity": "temporary",
+    "skill": "text-insights",
+    "maxCredits": 0,
+    "maxTasks": 1,
+    "managedOnly": true,
+    "publicMcp": "status only",
+    "requiresAuthorizedClient": true
+  }
+}
